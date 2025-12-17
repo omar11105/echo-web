@@ -13,9 +13,35 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://useecho.app"),
   title: "Echo - A New Way to Reflect",
   description: "Hear and be heard. A safe space for emotional connection through voice.",
   keywords: ["emotional wellness", "voice connection", "anonymous sharing", "mental health"],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Echo - A New Way to Reflect",
+    description: "Hear and be heard. A safe space for emotional connection through voice.",
+    url: "/",
+    siteName: "Echo",
+    locale: "en_US",
+    type: "website",
+    images: [
+      {
+        url: "/Landing.svg",
+        width: 1200,
+        height: 630,
+        alt: "Echo mobile preview",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Echo - A New Way to Reflect",
+    description: "Hear and be heard. A safe space for emotional connection through voice.",
+    images: ["/Landing.svg"],
+  },
 };
 
 export default function RootLayout({

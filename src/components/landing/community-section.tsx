@@ -35,10 +35,22 @@ export function CommunitySection() {
             voice matters in creating a platform for voices.
           </p>
 
-          <Button onClick={scrollToWaitlist} className="inline-flex items-center gap-2">
-            Sign Up for Early Access
-            <ArrowRight className="w-5 h-5" aria-hidden="true" />
-          </Button>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <Button onClick={scrollToWaitlist} className="inline-flex items-center gap-2">
+              Sign Up for Early Access
+              <ArrowRight className="w-5 h-5" aria-hidden="true" />
+            </Button>
+            <a
+              href="https://form.typeform.com/to/hM2VJkTK"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto"
+            >
+              <Button variant="secondary" className="w-full sm:w-auto">
+                Take the Research Survey
+              </Button>
+            </a>
+          </div>
         </motion.div>
       </div>
     </section>

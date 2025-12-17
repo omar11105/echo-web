@@ -9,6 +9,10 @@ export function HeroSection() {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const openSurvey = () => {
+    window.open("https://form.typeform.com/to/hM2VJkTK", "_blank", "noopener,noreferrer");
+  };
+
   return (
     <section className="min-h-screen flex items-center justify-center px-6 py-20">
       <div className="max-w-6xl mx-auto text-center">
@@ -35,13 +39,29 @@ export function HeroSection() {
             Hear and be heard.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-            <Button onClick={() => scrollToSection("waitlist")}>
+          <div className="flex flex-col items-center gap-4 mb-16 w-full sm:max-w-3xl mx-auto">
+            <Button
+              onClick={() => scrollToSection("waitlist")}
+              className="w-full sm:w-auto min-w-[200px]"
+            >
               Join the Waitlist
             </Button>
-            <Button variant="secondary" onClick={() => scrollToSection("features")}>
-              Learn More
-            </Button>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full">
+              <Button
+                variant="secondary"
+                onClick={() => scrollToSection("features")}
+                className="w-full sm:w-auto min-w-[170px]"
+              >
+                Learn More
+              </Button>
+              <Button
+                variant="secondary"
+                onClick={openSurvey}
+                className="w-full sm:w-auto min-w-[170px]"
+              >
+                Survey
+              </Button>
+            </div>
           </div>
 
           {/* Phone Mockup */}
@@ -54,20 +74,17 @@ export function HeroSection() {
             <div className="relative">
               {/* Phone frame */}
               <div className="bg-gradient-to-br from-[#1E293B] to-[#0F172A] rounded-[3rem] p-3 shadow-2xl border border-[#334155]/50">
-                <div className="bg-[#13141f] rounded-[2.5rem] overflow-hidden aspect-[9/19]">
+                <div className="bg-[#13141f] rounded-[2.5rem] overflow-hidden aspect-[9/19] relative">
                   {/* Notch */}
-                  <div className="h-6 bg-[#0A0E27] rounded-b-2xl w-32 mx-auto" aria-hidden="true" />
+                  <div className="absolute top-0 left-1/2 -translate-x-1/2 h-6 bg-[#0A0E27] rounded-b-2xl w-32 z-10" aria-hidden="true" />
 
                   {/* Mock app content */}
-                  <div className="p-6 flex flex-col items-center justify-center h-full">
-                    <div className="w-24 h-24 rounded-full bg-gradient-to-br from-[#4DD0E1]/20 to-[#5C6BC0]/20 flex items-center justify-center mb-6">
-                      <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#4DD0E1] to-[#5C6BC0]" />
-                    </div>
-                    <div className="space-y-2 w-full" aria-hidden="true">
-                      <div className="h-2 bg-[#334155] rounded-full w-3/4 mx-auto" />
-                      <div className="h-2 bg-[#334155] rounded-full w-1/2 mx-auto" />
-                    </div>
-                  </div>
+                  <img
+                    src="/Landing.svg"
+                    alt="Echo landing screen"
+                    className="absolute inset-0 w-full h-full object-cover"
+                    style={{ objectPosition: "center bottom", transform: "scale(1.05)" }}
+                  />
                 </div>
               </div>
 

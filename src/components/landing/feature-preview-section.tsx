@@ -5,20 +5,28 @@ import { motion } from "framer-motion";
 interface FeaturePreview {
   title: string;
   description: string;
+  image: string;
+  imageAlt: string;
 }
 
 const featurePreviews: FeaturePreview[] = [
   {
     title: "Voice Recording",
     description: "Share your emotions through voice notes with emotion tags",
+    image: "/Voice.svg",
+    imageAlt: "Voice recording feature screen",
   },
   {
     title: "Emotional Matching",
     description: "Connect with others experiencing similar feelings",
+    image: "/Connect.svg",
+    imageAlt: "Emotional matching feature screen",
   },
   {
     title: "Reflection Journal",
     description: "Track patterns and insights from your emotional journey",
+    image: "/Journal.svg",
+    imageAlt: "Reflection journal feature screen",
   },
 ];
 
@@ -52,19 +60,22 @@ export function FeaturePreviewSection() {
               className="group"
             >
               <div className="bg-[#1E293B]/30 backdrop-blur-sm rounded-3xl p-6 border border-[#334155]/30 hover:border-[#4DD0E1]/30 transition-all overflow-hidden">
-                {/* Mock screenshot placeholder */}
-                <div className="bg-gradient-to-br from-[#0A0E27] to-[#1A1F3A] rounded-2xl aspect-[9/16] mb-6 flex items-center justify-center border border-[#334155]/30 relative overflow-hidden">
+                {/* Feature screenshot with clipped corners */}
+                <div className="aspect-[9/16] mb-6 relative" style={{ borderRadius: "1rem" }}>
+                  {/* Clipping wrapper to enforce rounded corners without changing size */}
                   <div
-                    className="absolute inset-0 bg-gradient-to-br from-[#4DD0E1]/5 to-[#5C6BC0]/5"
-                    aria-hidden="true"
-                  />
-                  <span className="text-[#64748B] relative z-10">Feature Concept</span>
-
-                  {/* Subtle mockup elements */}
-                  <div
-                    className="absolute top-6 left-1/2 -translate-x-1/2 w-20 h-1 bg-[#334155] rounded-full"
-                    aria-hidden="true"
-                  />
+                    className="absolute inset-0 rounded-2xl overflow-hidden"
+                    style={{
+                      borderRadius: "1rem",
+                      clipPath: "inset(0 round 1rem)",
+                    }}
+                  >
+                    <img
+                      src={feature.image}
+                      alt={feature.imageAlt}
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
                 </div>
 
                 <div className="px-2">

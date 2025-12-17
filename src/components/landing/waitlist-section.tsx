@@ -2,17 +2,20 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, CheckCircle } from "lucide-react";
+import { Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function WaitlistSection() {
   const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const typeformUrl = "https://form.typeform.com/to/hM2VJkTK";
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 3000);
+    const url = email
+      ? `${typeformUrl}?email=${encodeURIComponent(email)}`
+      : typeformUrl;
+
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -53,29 +56,13 @@ export function WaitlistSection() {
               />
             </div>
 
-            <Button type="submit" disabled={submitted} className="whitespace-nowrap">
-              {submitted ? (
-                <span className="flex items-center gap-2">
-                  <CheckCircle className="w-5 h-5" aria-hidden="true" />
-                  Joined!
-                </span>
-              ) : (
-                "Join Waitlist"
-              )}
+            <Button type="submit" className="whitespace-nowrap">
+              Join Waitlist
             </Button>
           </form>
-
-          {submitted && (
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="mt-4 text-[#4DD0E1]"
-              role="status"
-              aria-live="polite"
-            >
-              Thanks for joining! We'll be in touch soon.
-            </motion.p>
-          )}
+          <p className="mt-4 text-sm text-[#64748B]">
+            Opens a short Typeform in a new tab so we can securely collect your email.
+          </p>
         </motion.div>
       </div>
     </section>
